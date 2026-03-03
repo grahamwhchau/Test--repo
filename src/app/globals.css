@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf9f7;
+  --foreground: #1e293b;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Make textarea resizing smooth */
+  textarea {
+    resize: vertical;
+  }
+}
+
+@layer components {
+  /* Focus ring consistent across inputs */
+  .input-field {
+    @apply w-full px-4 py-3 text-lg border-2 border-slate-200 rounded-2xl
+      focus:outline-none focus:border-sky-400 transition-colors bg-white;
+  }
+
+  .writing-box {
+    @apply w-full p-4 text-xl text-slate-800 bg-white border-2 border-sky-200
+      rounded-2xl focus:outline-none focus:border-sky-400 transition-colors
+      leading-relaxed min-h-48 resize-none;
+  }
+}
